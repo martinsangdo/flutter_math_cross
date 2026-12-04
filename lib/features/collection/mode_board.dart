@@ -8,12 +8,12 @@ import 'mode_session.dart';
 const shapeLabels = ['▲', '●', '■', '◆'];
 const shapeNames = ['Triangle', 'Circle', 'Square', 'Diamond'];
 const mosaicColors = [
-  Color(0xFFE9E9DF),
+  Color(0xFF7154A0),
   Color(0xFF146B5A),
   Color(0xFFF3C96A),
   Color(0xFFA24A36),
 ];
-const mosaicNames = ['Cream', 'Teal', 'Gold', 'Coral'];
+const mosaicNames = ['Violet', 'Teal', 'Gold', 'Coral'];
 
 IconData modeIcon(GameMode mode) => switch (mode) {
   GameMode.cross => Icons.grid_4x4_rounded,
@@ -527,7 +527,7 @@ class ModeBoard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
-                            color: code == 1 || code == 3
+                            color: code == 0 || code == 1 || code == 3
                                 ? Colors.white
                                 : Palette.ink,
                           ),

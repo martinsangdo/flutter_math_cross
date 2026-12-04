@@ -4,7 +4,7 @@
         android:label="Math Cross"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
-        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-8762959223087619~7662650287"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"

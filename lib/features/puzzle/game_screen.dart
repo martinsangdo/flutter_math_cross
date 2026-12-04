@@ -226,7 +226,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               ? 'Endless · ${widget.level}'
               : 'Level ${widget.level.toString().padLeft(2, '0')}',
         ),
-        actions: const [HintButton(), SizedBox(width: 12)],
+        actions: [
+          if (_game != null && !_won) HintButton(draftKey: _key),
+          const SizedBox(width: 12),
+        ],
       ),
       bottomNavigationBar: const BannerPlaceholder(),
       body: SafeArea(

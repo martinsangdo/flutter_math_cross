@@ -102,9 +102,12 @@ through Medium (6–30), Hard (31–55), and Super Hard (56–80).
 Endless difficulty increases to a capped tier, then continues with remixed boards.
 Mosaic currently has four original small motifs: heart, kite, rocket, and sailboat.
 
-Banner and rewarded-hint integrations remain placeholders. Native banner sizing
-uses Google's adaptive API with a temporary 50dp fallback; no ads are requested.
-Web hides ads. Only test IDs are configured. Hint dialogs explain each game's rules.
+Android and iOS use AdMob test rewarded ads to unlock hints for the active level.
+The unlock survives resuming a draft and clears on completion. Web and desktop
+show hints directly. Android displays an adaptive banner after it loads.
+Set `androidBannerAdUnitId` in `lib/core/ad_placeholders.dart` to your Android
+banner ad unit ID, then build normally with `flutter build appbundle --release`.
+
 Sound effects are bundled; optional background music is not included. One light
 theme is provided. Progress stays on the device/browser with no cloud backup.
 

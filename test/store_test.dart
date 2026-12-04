@@ -36,6 +36,7 @@ void main() {
       expect(notifications, 1);
       store.complete(1, endless: false);
       expect(store.totalStars, 3);
+      store.unlockHint('campaign:2');
       store.saveDraft('campaign:2', {4: 12});
       store.setSound(false);
       store.finishTutorial();
@@ -57,6 +58,12 @@ void main() {
       expect(reloaded.stars(1), 3);
       expect(reloaded.nextLevel, 2);
       expect(reloaded.draft('campaign:2'), {4: 12});
+      expect(reloaded.hintUnlocked('campaign:2'), isTrue);
+      expect(reloaded.hintUnlocked('endless:2'), isFalse);
+      expect(
+        reloaded.hintUnlocked(GameStore.draftKey(GameMode.sumGrid, 2)),
+        isFalse,
+      );
       expect(reloaded.endlessRound, 2);
       expect(reloaded.endlessSeed, store.endlessSeed);
       expect(reloaded.sound, isFalse);
@@ -73,6 +80,9 @@ void main() {
         expect(reloaded.seedFor(mode), store.seedFor(mode));
         expect(reloaded.guideSeen(mode), isTrue);
       }
+      reloaded.complete(2, endless: false);
+      expect(reloaded.hintUnlocked('campaign:2'), isFalse);
+      await reloaded.flush();
       await Hive.close();
       await dir.delete(recursive: true);
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

@@ -19,6 +19,7 @@ class GameStore extends ChangeNotifier {
   final SharedPreferences? _prefs;
   final Box<dynamic>? _box;
   final Map<int, int> _stars = {};
+  final Set<String> _hintUnlocks = {};
   final Map<String, Map<int, int>> _drafts = {};
   final Map<GameMode, Map<int, int>> _modeStars = {};
   final Map<GameMode, int> _rounds = {}, _seeds = {};
@@ -104,6 +105,7 @@ class GameStore extends ChangeNotifier {
     }
     final key = draftKey(mode, id, endless: endless);
     _drafts.remove(key);
+    _hintUnlocks.remove(key);
     final record = {
       'version': 1,
       'stars': Map<int, int>.of(_modeStars[mode] ?? {}),
@@ -155,7 +157,9 @@ class GameStore extends ChangeNotifier {
             final cell = int.tryParse(e.key.toString());
             if (cell != null && e.value is int) entries[cell] = e.value as int;
           }
-          store._drafts[key.substring(6)] = entries;
+          final draftKey = key.substring(6);
+          store._drafts[draftKey] = entries;
+          if (raw['hintUnlocked'] == true) store._hintUnlocks.add(draftKey);
         } else if (key == 'meta') {
           if (raw['round'] is int && raw['round'] >= 1) {
             store.endlessRound = raw['round'];
@@ -213,17 +217,29 @@ class GameStore extends ChangeNotifier {
     });
   }
 
+  bool hintUnlocked(String key) => _hintUnlocks.contains(key);
+
+  void unlockHint(String key) {
+    if (_hintUnlocks.add(key)) saveDraft(key, draft(key));
+  }
+
   void saveDraft(String key, Map<int, int> entries) {
     final snapshot = Map<int, int>.of(entries);
+    final unlocked = hintUnlocked(key);
     _drafts[key] = snapshot;
     _write(
-      () async => _box?.put('draft:$key', {'version': 1, 'entries': snapshot}),
+      () async => _box?.put('draft:$key', {
+        'version': 1,
+        'entries': snapshot,
+        'hintUnlocked': unlocked,
+      }),
     );
   }
 
   void complete(int id, {required bool endless}) {
     final key = draftKey(GameMode.cross, id, endless: endless);
     _drafts.remove(key);
+    _hintUnlocks.remove(key);
     if (endless) {
       endlessRound = max(endlessRound, id + 1);
       final round = endlessRound;

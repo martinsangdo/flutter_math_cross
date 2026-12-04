@@ -104,6 +104,7 @@ flutter:
 
 flutter_launcher_icons:
   android: true
+  image_path_android: store/google_play_icon_512.png
   ios: true
   image_path: store/app_icon_512.png
   remove_alpha_ios: true

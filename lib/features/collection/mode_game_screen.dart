@@ -253,7 +253,10 @@ class _ModeGameScreenState extends ConsumerState<ModeGameScreen> {
           '${widget.mode.title} · ${widget.endless ? '∞ ' : ''}${widget.level}',
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
-        actions: [HintButton(advice: widget.mode.rules)],
+        actions: [
+          if (session != null && !_finished)
+            HintButton(draftKey: _draftKey, advice: widget.mode.rules),
+        ],
       ),
       bottomNavigationBar: const BannerPlaceholder(),
       body: SafeArea(
@@ -423,7 +426,7 @@ class _ModeGameScreenState extends ConsumerState<ModeGameScreen> {
                                 key: ValueKey('choice-$code'),
                                 style: OutlinedButton.styleFrom(
                                   backgroundColor: mosaicColors[code],
-                                  foregroundColor: code == 1 || code == 3
+                                  foregroundColor: code == 0 || code == 1 || code == 3
                                       ? Colors.white
                                       : Palette.ink,
                                 ),
