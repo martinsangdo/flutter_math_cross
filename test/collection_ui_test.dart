@@ -120,7 +120,7 @@ void main() {
         for (final mode in GameMode.values.where((m) => m != GameMode.cross)) {
           await tester.pumpWidget(
             harness(
-              ModeGameScreen(mode: mode, level: 5),
+              ModeGameScreen(mode: mode, level: 80),
               GameStore.memory(),
               scale: 2,
             ),
@@ -145,7 +145,7 @@ void main() {
     );
   }
   testWidgets(
-    'all nine games are selectable with five levels each and first-use guides',
+    'all nine games are selectable with 80 levels each and first-use guides',
     (tester) async {
       phone(tester, const Size(375, 812));
       final store = GameStore.memory();
@@ -156,8 +156,9 @@ void main() {
         await tester.tap(item);
         await tester.pumpAndSettle();
         expect(find.text(mode.title), findsOneWidget);
-        expect(find.text('0 of 5 complete · 0 stars'), findsOneWidget);
-        expect(find.text('6'), findsNothing);
+        expect(find.text('0 of 80 complete · 0 stars'), findsOneWidget);
+        await reveal(tester, find.text('6'));
+        expect(find.text('Medium · Discovery 6'), findsOneWidget);
         await tester.pageBack();
         await tester.pumpAndSettle();
       }
@@ -181,15 +182,15 @@ void main() {
       expect(find.text('How to play Sum Grid'), findsNothing);
     },
   );
-  testWidgets('last campaign level offers endless and no sixth level', (
+  testWidgets('last campaign level offers endless and no level 81', (
     tester,
   ) async {
     phone(tester, const Size(390, 844));
     final mode = GameMode.operators, store = GameStore.memory();
-    final p = ModeLevelFactory().campaign(mode, 5);
-    store.saveDraft(GameStore.draftKey(mode, 5), ModeSolver().solve(p)!);
+    final p = ModeLevelFactory().campaign(mode, 80);
+    store.saveDraft(GameStore.draftKey(mode, 80), ModeSolver().solve(p)!);
     await tester.pumpWidget(
-      harness(ModeGameScreen(mode: mode, level: 5), store),
+      harness(ModeGameScreen(mode: mode, level: 80), store),
     );
     await ready(tester);
     await reveal(tester, find.text('Check my puzzle'));
@@ -199,7 +200,7 @@ void main() {
     await tester.tap(find.text('Play endless'));
     await ready(tester);
     expect(find.text('Operator Quest · ∞ 1'), findsOneWidget);
-    expect(store.unlockedFor(mode, 6), isFalse);
+    expect(store.unlockedFor(mode, 81), isFalse);
   });
   testWidgets('web-only dollar shortcut advances without awarding progress', (
     tester,

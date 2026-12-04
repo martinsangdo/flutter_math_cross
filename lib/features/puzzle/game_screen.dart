@@ -7,6 +7,7 @@ import '../../core/ad_placeholders.dart';
 import '../../core/sound_service.dart';
 import '../../core/theme.dart';
 import '../../data/game_store.dart';
+import '../collection/game_mode.dart';
 import 'game_session.dart';
 import 'puzzle.dart';
 import 'puzzle_board.dart';
@@ -36,7 +37,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   String _message = 'Tap an empty tile to begin.';
   final _focus = FocusNode();
   String get _key =>
-      '${widget.endless ? 'endless' : 'campaign'}:${widget.level}';
+      GameStore.draftKey(GameMode.cross, widget.level, endless: widget.endless);
 
   @override
   void initState() {
@@ -139,7 +140,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                       ? 'This preview shortcut does not earn stars or unlock campaign levels.'
                       : hasNext
                       ? 'Every number found its place. Ready for another little challenge?'
-                      : 'All five Math Cross puzzles, connected. Keep exploring with Endless play.',
+                      : 'All ${LevelFactory.campaignCount} Math Cross puzzles, connected. Keep exploring with Endless play.',
                 ),
               ],
             ),

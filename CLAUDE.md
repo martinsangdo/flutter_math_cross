@@ -3,8 +3,7 @@
 ## Current scope
 
 All nine originally proposed modes are implemented. The user's latest instruction
-is **five campaign levels per mode**, 45 total, with more levels to be added later.
-This overrides the template's 80-level minimum. Each mode has independent stars,
+is **80 campaign levels per mode**, 720 total. Each mode has independent stars,
 unlocks, unfinished board, tutorial flag, and endless continuation. Keep gameplay
 untimed, offline, and forgiving. Discuss accounts, backend, production advertising,
 or other significant scope changes before implementing them.
@@ -37,9 +36,9 @@ Avoid adding a separate app or duplicating persistence per game.
 
 ## Definition and validation
 
-`LevelFactory.campaignCount` and `ModeLevelFactory.levelCount` are currently 5.
+`LevelFactory.campaignCount` and `ModeLevelFactory.levelCount` are 80.
 Math Cross seeds 1–5 are unchanged. New mode seeds depend on stable mode index,
-level and a fixed salt. Their five campaign tiers are 0, 2, 4, 6, 7. Endless tiers
+level and a fixed salt. Their first five campaign tiers are 0, 2, 4, 6, 7. Endless tiers
 rise every five rounds, cap at 7, then continue remixing. Do not reorder the enum,
 change existing seeds, or reinterpret saved level IDs without a content migration.
 
@@ -77,8 +76,7 @@ New modes:
 - Use `GameStore.draftKey`, `completeMode`, `nextFor`, `unlockedFor`, `roundFor`,
   `seedFor`, `starsFor`, and `completedFor`; don't hand-build divergent save keys.
 
-Old Math Cross progress past level 5 remains stored, but visible totals and unlocks
-are capped to the current five levels. New modes never reuse Math Cross's keys.
+Old Math Cross progress past level 5 remains stored, and counts toward the 80-level campaign. New modes never reuse Math Cross's keys.
 Writes are serialized and wins are idempotent. Session constructors sanitize drafts.
 Hex paths restore only a contiguous, adjacent, non-repeating prefix.
 
@@ -90,10 +88,10 @@ mode hub's help button. Shared preferences and existing audio apply to all modes
 
 ## UX and integrations
 
-The selector exposes all nine games immediately. Each hub shows exactly five
+The selector exposes all nine games immediately. Each hub shows 80
 campaign entries and a separate endless button. Three stars are awarded on any
 valid completion with no time/attempt penalty. Back navigation refreshes progress
-reactively. The final level offers endless play rather than a nonexistent sixth
+reactively. The final level offers endless play rather than a nonexistent 81st
 level (Math Cross returns to its hub, where endless is available).
 
 Keyboard controls: numeric entry, erase, Enter to check, Right to select next.
@@ -141,7 +139,7 @@ content/storage change. Test both campaign-end and endless transitions.
 ## Validation and limitations
 
 52 automated tests and 15 Chrome interaction tests pass. Content tests cover all
-45 campaign boards plus 1,080 sampled endless boards, ambiguity/inconsistency,
+720 campaign boards plus 1,080 sampled endless boards, ambiguity/inconsistency,
 editing, persistence, legacy retention, separate progression, and solve/unlock UI.
 Hardest boards are tested at small phone, landscape and tablet sizes with 2× text
 and reduced motion. Android/web builds and iOS simulator run pass. Debug simulator

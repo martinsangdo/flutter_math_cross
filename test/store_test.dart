@@ -47,7 +47,7 @@ void main() {
         store.finishGuide(mode);
       }
       await store.flush();
-      // Old Math Cross records beyond the currently exposed five levels survive.
+      // Old Math Cross records from earlier campaigns count toward progress.
       await Hive.box<dynamic>(
         'math_cross_v1',
       ).put('level:7', {'version': 1, 'stars': 3, 'completed': true});
@@ -62,7 +62,7 @@ void main() {
       expect(reloaded.sound, isFalse);
       expect(reloaded.seenTutorial, isTrue);
       expect(reloaded.stars(7), 3);
-      expect(reloaded.completed, 1);
+      expect(reloaded.completed, 2);
       for (final mode in GameMode.values.where((m) => m != GameMode.cross)) {
         expect(reloaded.starsFor(mode, 1), 3);
         expect(reloaded.nextFor(mode), 2);

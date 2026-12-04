@@ -1,8 +1,7 @@
 # Math Cross · Puzzle Worlds
 
-Nine offline Flutter math games, with **five campaign levels per game (45 total)**,
-separate saved progress, and independent endless play. The latest user scope of
-five levels overrides the template's original 80-level minimum.
+Nine offline Flutter math games, with **80 campaign levels per game (720 total)**,
+separate saved progress, and independent endless play.
 
 ## Games
 
@@ -18,7 +17,7 @@ five levels overrides the template's original 80-level minimum.
 | Honeycomb Hunt | Connect distinct neighboring hexagons to reach a required length and total. |
 | Math Mosaic | Solve tile expressions and paint their corresponding colors to reveal a picture. |
 
-Each game has its own guide, five-level path, unlocks, stars, unfinished puzzle
+Each game has its own guide, 80-level path, unlocks, stars, unfinished puzzle
 save, and endless round. Every mode starts unlocked; progress inside it unlocks
 its subsequent levels. No timer, lives, accounts, or penalties for trying again.
 All completed puzzles earn three stars.
@@ -65,8 +64,7 @@ returns to the mode's level list. Touch controls support every mode.
 | `tool/`, `store/` | Content validator, reproducible store graphics, launcher icon |
 
 Math Cross's original level 1–5 seeds and legacy storage keys are preserved.
-Previously completed levels 6–80 remain stored but are hidden from this five-level
-release; their stars do not inflate the visible five-level totals.
+Previously completed levels 6–80 count toward campaign progress.
 
 ## Content validation
 
@@ -82,7 +80,7 @@ release; their stars do not inflate the visible five-level totals.
 
 ## Verification completed
 
-- 52 tests passed, including all 45 campaign boards, 1,080 sampled endless boards,
+- 52 tests passed, including all 720 campaign boards, 1,080 sampled endless boards,
   solver rejection cases, restore/edit/reset, per-mode unlock isolation, legacy
   storage compatibility, and full completion through each mode's controls.
 - 15 collection UI tests also passed in Chrome, including the `$` shortcut.
@@ -99,8 +97,8 @@ was not upgraded. Android minimum API 26, target API 36, Java/Kotlin bytecode 1.
 iOS deployment target 13.0. Lockfiles are tracked.
 
 Campaign content uses deterministic templates and still needs human difficulty
-review. New modes' five levels span introductory to advanced constraints. Existing
-Math Cross levels retain their original beginner difficulty to preserve saves.
+review. All nine games retain their first five boards. The extended campaigns progress
+through Medium (6–30), Hard (31–55), and Super Hard (56–80).
 Endless difficulty increases to a capped tier, then continues with remixed boards.
 Mosaic currently has four original small motifs: heart, kite, rocket, and sailboat.
 

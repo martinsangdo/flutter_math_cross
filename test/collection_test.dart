@@ -8,7 +8,7 @@ void main() {
   final factory = ModeLevelFactory();
   for (final mode in GameMode.values.where((m) => m != GameMode.cross)) {
     test(
-      '${mode.title}: five distinct, solvable levels with safe input and invalid-answer rejection',
+      '${mode.title}: 80 distinct, solvable levels with safe input and invalid-answer rejection',
       () {
         final fingerprints = <String>{};
         for (var id = 1; id <= ModeLevelFactory.levelCount; id++) {
@@ -31,8 +31,8 @@ void main() {
           expect(session.entries, isEmpty);
           expect(p.isSolved({...solved, 999: 1}), isFalse);
         }
-        expect(fingerprints, hasLength(5));
-        expect(() => factory.campaign(mode, 6), throwsRangeError);
+        expect(fingerprints, hasLength(80));
+        expect(() => factory.campaign(mode, 81), throwsRangeError);
       },
     );
     test('${mode.title}: endless samples across every difficulty tier', () {

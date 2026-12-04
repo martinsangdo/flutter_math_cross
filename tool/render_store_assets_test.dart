@@ -61,7 +61,7 @@ void main() {
                         ),
                         const SizedBox(height: 24),
                         const Text(
-                          '9 games. 45 levels. Endless discovery.',
+                          '9 games. 720 levels. Endless discovery.',
                           style: TextStyle(fontSize: 19, color: Palette.muted),
                         ),
                         const Spacer(),

@@ -176,7 +176,7 @@ class _ModeGameScreenState extends ConsumerState<ModeGameScreen> {
                 Text(
                   hasNext
                       ? 'Another discovery in ${widget.mode.title}. Ready for the next one?'
-                      : 'All five ${widget.mode.title} levels complete. Try another game or keep exploring in endless play.',
+                      : 'All ${ModeLevelFactory.levelCount} ${widget.mode.title} levels complete. Try another game or keep exploring in endless play.',
                 ),
               ],
             ),

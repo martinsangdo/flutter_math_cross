@@ -4,7 +4,7 @@ import 'package:flutter_math_cross/features/puzzle/game_session.dart';
 
 void main() {
   final factory = LevelFactory();
-  test('all five campaign boards have one solution and distinct content', () {
+  test('all 80 campaign boards have one solution and distinct content', () {
     final signatures = <String>{};
     for (var id = 1; id <= LevelFactory.campaignCount; id++) {
       final puzzle = factory.campaign(id);

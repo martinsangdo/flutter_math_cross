@@ -217,7 +217,7 @@ class ModeSolver {
 }
 
 class ModeLevelFactory {
-  static const levelCount = 5;
+  static const levelCount = LevelFactory.campaignCount;
   ModePuzzle campaign(GameMode mode, int level) {
     if (level < 1 || level > levelCount) {
       throw RangeError.range(level, 1, levelCount);
@@ -225,7 +225,7 @@ class ModeLevelFactory {
     return _generate(
       mode,
       level,
-      min(7, (level - 1) * 2),
+      level <= 5 ? min(7, (level - 1) * 2) : LevelFactory.campaignTier(level),
       123001 + mode.index * 1000003 + level * 7919,
     );
   }

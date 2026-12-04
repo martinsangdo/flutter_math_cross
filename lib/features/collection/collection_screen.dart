@@ -93,7 +93,7 @@ class GameSelectionScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Nine little worlds. Five levels each.\nExplore them in any order, at your own pace.',
+                'Nine little worlds. ${LevelFactory.campaignCount} levels each.\nExplore them in any order, at your own pace.',
               ),
               const SizedBox(height: 20),
               SurfaceCard(
@@ -324,8 +324,10 @@ class ModeHubScreen extends ConsumerWidget {
                             child: Text(
                               id == 1
                                   ? 'First discovery'
-                                  : id == 5
-                                  ? 'Final challenge'
+                                  : id == LevelFactory.campaignCount
+                                  ? 'Super Hard · Final challenge'
+                                  : id >= 6
+                                  ? '${LevelFactory.campaignDifficulty(id)} · Discovery $id'
                                   : 'Discovery $id',
                             ),
                           ),
@@ -452,7 +454,7 @@ class CollectionWelcome extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Choose any game to begin. Each has five levels, a quick guide, and its own saved progress. Endless play keeps the discoveries coming.',
+              'Choose any game to begin. Each has ${LevelFactory.campaignCount} levels, a quick guide, and its own saved progress. Endless play keeps the discoveries coming.',
             ),
             const SizedBox(height: 24),
             Wrap(

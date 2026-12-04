@@ -135,7 +135,15 @@ class PuzzleSolver {
 }
 
 class LevelFactory {
-  static const campaignCount = 5;
+  static const campaignCount = 80;
+  static int campaignTier(int level) {
+    if (level <= 5) return 0;
+    final band = (level - 6) ~/ 25;
+    return 2 + band * 2 + ((level - 6) % 25 >= 12 ? 1 : 0);
+  }
+
+  static String campaignDifficulty(int level) =>
+      const ['Medium', 'Hard', 'Super Hard'][(campaignTier(level) - 2) ~/ 2];
   static const chapters = [
     'First steps',
     'Finding balance',
@@ -161,7 +169,7 @@ class LevelFactory {
     if (id < 1 || id > campaignCount) {
       throw RangeError.range(id, 1, campaignCount);
     }
-    return _generate(id, (id - 1) ~/ 10, 7400 + id * 101);
+    return _generate(id, campaignTier(id), 7400 + id * 101);
   }
 
   Puzzle endless(int round, int seed) =>

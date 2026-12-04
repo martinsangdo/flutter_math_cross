@@ -79,8 +79,16 @@ class GameStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  static String draftKey(GameMode mode, int id, {bool endless = false}) =>
-      '${mode == GameMode.cross ? '' : '${mode.id}:'}${endless ? 'endless' : 'campaign'}:$id';
+  static String draftKey(GameMode mode, int id, {bool endless = false}) {
+    // Archived Cross drafts use the original ten-level chapter schedule.
+    if (mode == GameMode.cross &&
+        !endless &&
+        id > 5 &&
+        LevelFactory.campaignTier(id) != (id - 1) ~/ 10) {
+      return 'campaign:v2:$id';
+    }
+    return '${mode == GameMode.cross ? '' : '${mode.id}:'}${endless ? 'endless' : 'campaign'}:$id';
+  }
 
   void completeMode(GameMode mode, int id, {required bool endless}) {
     if (id < 1 || (!endless && id > LevelFactory.campaignCount)) return;
@@ -214,7 +222,7 @@ class GameStore extends ChangeNotifier {
   }
 
   void complete(int id, {required bool endless}) {
-    final key = '${endless ? 'endless' : 'campaign'}:$id';
+    final key = draftKey(GameMode.cross, id, endless: endless);
     _drafts.remove(key);
     if (endless) {
       endlessRound = max(endlessRound, id + 1);
