@@ -19,6 +19,16 @@ void main() {
     final icons = FontLoader('MaterialIcons')
       ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await tester.runAsync(() => icons.load());
+    final logo = await tester.runAsync(() async {
+      final data = await File('store/google_play_icon_512.png').readAsBytes();
+      final codec = await ui.instantiateImageCodec(data, targetWidth: 48);
+      try {
+        return (await codec.getNextFrame()).image;
+      } finally {
+        codec.dispose();
+      }
+    });
+    addTearDown(logo!.dispose);
     final key = GlobalKey();
     await tester.pumpWidget(
       MaterialApp(
@@ -35,11 +45,11 @@ void main() {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Row(
+                        Row(
                           children: [
-                            CrossMark(size: 48),
-                            SizedBox(width: 16),
-                            Text(
+                            RawImage(image: logo, width: 48, height: 48),
+                            const SizedBox(width: 16),
+                            const Text(
                               'MATH CROSS',
                               style: TextStyle(
                                 fontSize: 20,

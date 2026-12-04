@@ -133,3 +133,4 @@ flutter-game-prompt-template.md
 !ios/Podfile.lock
 .idea/
 *.iml
+*.dm
