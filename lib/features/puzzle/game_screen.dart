@@ -227,7 +227,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               : 'Level ${widget.level.toString().padLeft(2, '0')}',
         ),
         actions: [
-          if (_game != null && !_won) HintButton(draftKey: _key),
+          if (game != null && !_won)
+            HintButton(
+              draftKey: _key,
+              answer: 'Selected tile: ${game.puzzle.solution[game.selected]!}',
+            ),
           const SizedBox(width: 12),
         ],
       ),

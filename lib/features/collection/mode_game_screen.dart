@@ -7,6 +7,7 @@ import '../../core/ad_placeholders.dart';
 import '../../core/theme.dart';
 import '../../data/game_store.dart';
 import '../puzzle/game_screen.dart';
+import '../puzzle/puzzle.dart' show Operation;
 import 'game_mode.dart';
 import 'mode_puzzle.dart';
 import 'mode_session.dart';
@@ -244,6 +245,24 @@ class _ModeGameScreenState extends ConsumerState<ModeGameScreen> {
     return KeyEventResult.ignored;
   }
 
+  String _answer(ModeSession session) {
+    final puzzle = session.puzzle;
+    if (puzzle.mode == GameMode.honeycomb) {
+      final steps = [
+        for (var i = 0; i < puzzle.pathLength; i++)
+          'Row ${puzzle.solution[i]! ~/ puzzle.width + 1}, column ${puzzle.solution[i]! % puzzle.width + 1}',
+      ];
+      return 'One winning path:\n${steps.join(' → ')}';
+    }
+    final value = puzzle.solution[session.selected]!;
+    final label = switch (puzzle.mode) {
+      GameMode.operators => Operation.values[value].symbol,
+      GameMode.mosaic => '${mosaicNames[value]} (${puzzle.palette[value]})',
+      _ => value.toString(),
+    };
+    return 'Selected tile: $label';
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = _session;
@@ -255,7 +274,7 @@ class _ModeGameScreenState extends ConsumerState<ModeGameScreen> {
         ),
         actions: [
           if (session != null && !_finished)
-            HintButton(draftKey: _draftKey, advice: widget.mode.rules),
+            HintButton(draftKey: _draftKey, answer: _answer(session)),
         ],
       ),
       bottomNavigationBar: const BannerPlaceholder(),
@@ -426,7 +445,8 @@ class _ModeGameScreenState extends ConsumerState<ModeGameScreen> {
                                 key: ValueKey('choice-$code'),
                                 style: OutlinedButton.styleFrom(
                                   backgroundColor: mosaicColors[code],
-                                  foregroundColor: code == 0 || code == 1 || code == 3
+                                  foregroundColor:
+                                      code == 0 || code == 1 || code == 3
                                       ? Colors.white
                                       : Palette.ink,
                                 ),

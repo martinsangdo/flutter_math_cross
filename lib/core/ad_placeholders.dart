@@ -152,14 +152,9 @@ class _AndroidBannerState extends State<_AndroidBanner> {
 }
 
 class HintButton extends ConsumerStatefulWidget {
-  const HintButton({
-    super.key,
-    required this.draftKey,
-    this.advice =
-        'Look for a row or column with only one empty tile. Solve that equation first, then follow its crossing.',
-  });
+  const HintButton({super.key, required this.draftKey, required this.answer});
   final String draftKey;
-  final String advice;
+  final String answer;
   @override
   ConsumerState<HintButton> createState() => _HintButtonState();
 }
@@ -217,7 +212,7 @@ class _HintButtonState extends ConsumerState<HintButton> {
       if (mounted && _active) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Ad unavailable. Tap Hint to try again.'),
+            content: Text('Ad unavailable. Tap Reveal answer to try again.'),
           ),
         );
       }
@@ -228,7 +223,7 @@ class _HintButtonState extends ConsumerState<HintButton> {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: 'Hint',
+    tooltip: 'Reveal answer',
     icon: const Icon(Icons.lightbulb_outline_rounded),
     onPressed: _busy ? null : _open,
   );
@@ -236,8 +231,8 @@ class _HintButtonState extends ConsumerState<HintButton> {
   Future<void> _showHint() => showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('A little nudge'),
-      content: Text(widget.advice),
+      title: const Text('Answer'),
+      content: Text(widget.answer),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),

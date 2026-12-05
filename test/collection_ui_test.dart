@@ -49,6 +49,25 @@ void phone(WidgetTester tester, Size size) {
 }
 
 void main() {
+  testWidgets('earned reward reveals the selected tile answer', (tester) async {
+    const mode = GameMode.sumGrid;
+    final store = GameStore.memory()..unlockHint(GameStore.draftKey(mode, 1));
+    await tester.pumpWidget(
+      harness(const ModeGameScreen(mode: mode, level: 1), store),
+    );
+    await ready(tester);
+    final puzzle = ModeLevelFactory().campaign(mode, 1);
+    final cell = puzzle.blanks.last;
+    await tester.tap(find.byKey(ValueKey('mode-cell-$cell')));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Reveal answer'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Selected tile: ${puzzle.solution[cell]}'),
+      findsOneWidget,
+    );
+  });
+
   for (final mode in GameMode.values.where((m) => m != GameMode.cross)) {
     testWidgets(
       '${mode.title}: solve through real controls, persist stars, return to correct levels',
